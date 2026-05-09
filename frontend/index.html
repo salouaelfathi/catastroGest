@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CatastroGest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-logo"><span>CG</span></div>
+    <div class="brand-text">
+      <div class="brand-name">CatastroGest</div>
+      <div class="brand-sub">Béni Mellal-Khénifra</div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-label">Vue générale</div>
+    <button class="nav-btn active" data-page="dashboard" onclick="goTo('dashboard')">
+      <svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/></svg>
+      <span>Tableau de bord</span>
+    </button>
+
+    <div class="nav-label">Opérations</div>
+    <button class="nav-btn" data-page="catastrophes" onclick="goTo('catastrophes')">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2l2.5 6h6l-5 3.5 2 6L10 14l-5.5 3.5 2-6L1.5 8h6z"/></svg>
+      <span>Catastrophes</span>
+      <span class="nav-chip" id="nb-cat">0</span>
+    </button>
+    <button class="nav-btn" data-page="stocks" onclick="goTo('stocks')">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2L18 7v6l-8 5-8-5V7z" opacity=".3"/><path d="M10 2L2 7l8 5 8-5z"/></svg>
+      <span>Stocks & Entrepôts</span>
+    </button>
+    <button class="nav-btn" data-page="routes" onclick="goTo('routes')">
+      <svg viewBox="0 0 20 20" fill="currentColor"><circle cx="4" cy="5" r="2.5"/><circle cx="16" cy="15" r="2.5"/><path d="M4 7.5v5h8v2.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Optimisation routes</span>
+    </button>
+    <button class="nav-btn" data-page="medical" onclick="goTo('medical')">
+      <svg viewBox="0 0 20 20" fill="currentColor"><rect x="3" y="3" width="14" height="14" rx="2.5" opacity=".25"/><path d="M10 7v6M7 10h6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      <span>Évacuation médicale</span>
+      <span class="nav-chip nav-chip-red" id="nb-bles">0</span>
+    </button>
+    <button class="nav-btn" data-page="betail" onclick="goTo('betail')">
+      <svg viewBox="0 0 20 20" fill="currentColor"><ellipse cx="10" cy="12" rx="6" ry="5" opacity=".25"/><circle cx="6.5" cy="8" r="2.5"/><circle cx="13.5" cy="8" r="2.5"/></svg>
+      <span>Sécurité bétail</span>
+    </button>
+
+    <div class="nav-label">Analyse</div>
+    <button class="nav-btn" data-page="alertes" onclick="goTo('alertes')">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2l7 14H3z" opacity=".25"/><path d="M10 2l7 14H3z"/><path d="M10 9v3M10 14.5a.5.5 0 100-1 .5.5 0 000 1" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      <span>Alertes</span>
+      <span class="nav-chip nav-chip-red" id="nb-alert">0</span>
+    </button>
+    <button class="nav-btn" data-page="stats" onclick="goTo('stats')">
+      <svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="10" width="4" height="8" rx="1"/><rect x="8" y="6" width="4" height="12" rx="1"/><rect x="14" y="2" width="4" height="16" rx="1"/></svg>
+      <span>Statistiques</span>
+    </button>
+  </nav>
+
+  <div class="sidebar-alert" id="sidebar-alert" style="display:none" onclick="goTo('alertes')">
+    <div class="sa-dot"></div>
+    <div class="sa-text" id="sa-text"></div>
+  </div>
+</aside>
+
+<div class="app-main">
+  <header class="topbar">
+    <button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')">
+      <svg viewBox="0 0 20 20" fill="currentColor"><rect y="4" width="20" height="2" rx="1"/><rect y="9" width="20" height="2" rx="1"/><rect y="14" width="20" height="2" rx="1"/></svg>
+    </button>
+    <h1 id="page-title">Tableau de bord</h1>
+    <div class="topbar-end">
+      <div class="pop-badge">1&thinsp;213&thinsp;417 hab. ruraux</div>
+      <div class="status-tag" id="status-tag">
+        <span class="status-dot"></span>
+        <span id="status-label">—</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-body" id="page-body">
+    <div class="spinner-wrap"><div class="spinner"></div></div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
